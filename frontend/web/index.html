@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Webster Scale AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>RPDScore-SR</h1>
+    <p>Remote Parkinson Disease Scoring via Symbolic Regression</p>
+  </div>
+
+  <!-- 导航标签 -->
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="switchTab('calculator')">Calculator</div>
+    <div class="nav-tab" onclick="switchTab('whenToUse')">When to Use</div>
+    <div class="nav-tab" onclick="switchTab('pearls')">Pearls/Pitfalls</div>
+    <div class="nav-tab" onclick="switchTab('whyUse')">Why Use</div>
+  </div>
+
+  <!-- Calculator 标签内容 -->
+  <div id="calculator" class="tab-content active">
+
+    <!-- 扫描二维码 & tapping 状态 -->
+    <div class="test-section">
+      <h3>Tapping Task</h3>
+      <div id="qrcode"></div>
+      <p id="tappingStatus">Please scan the QR code to start Tapping Task.</p>
+    </div>
+
+    <!-- 🎤 音频录音 -->
+    <div class="test-section">
+      <h3>Audio Task</h3>
+      <button id="recordBtn">🎤 Start Recording</button>
+      <p id="audioHint">Take a deep breath and say "Aaaaah" into the microphone for as long as you can.</p>
+      <p id="audioStatus"></p>
+    </div>
+
+    <!-- 原始量表 -->
+    <div class="test-section" style="display: none;">
+      <h3>Bradykinesia</h3>
+      <label class="option-row"><input type="radio" name="item1" value="0" checked onchange="calc()"> <span class="option-score">0</span> <span class="option-text">None</span></label>
+      <label class="option-row"><input type="radio" name="item1" value="1" onchange="calc()"> <span class="option-score">+1</span> <span class="option-text">Mild</span></label>
+      <label class="option-row"><input type="radio" name="item1" value="2" onchange="calc()"> <span class="option-score">+2</span> <span class="option-text">Moderate</span></label>
+      <label class="option-row"><input type="radio" name="item1" value="3" onchange="calc()"> <span class="option-score">+3</span> <span class="option-text">Severe</span></label>
+    </div>
+
+    <!-- 总分 -->
+    <div class="result-section">
+      <h3>Total Score</h3>
+      <div class="total-score" id="totalScore">0 Points</div>
+      <div class="score-range">Range: 0–64</div>
+      <div class="disability-level" id="disabilityLevel">Early illness</div>
+    </div>
+
+    <!-- Reset 按钮 -->
+    <button id="resetBtn" class="reset-btn">Reset</button>
+
+    <!-- Clinical Advice 部分 -->
+    <div class="clinical-advice">
+      <h4>Clinical Advice</h4>
+      <ul>
+        <li>Higher scores indicate worsening motor impairment and reduced quality of life.</li>
+        <li>Scores can be monitored over time to guide treatment decisions, including medication adjustments or escalation, eligibility for advanced interventions, and advanced care planning.</li>
+        <li>Significant or rapid deterioration warrants further evaluation for potential medication side effects, comorbidities, or referral to specialized care.</li>
+          <li>This score provides rapid preliminary assessment only, with inherent estimation uncertainty. Comprehensive clinical evaluation and definitive treatment planning require referral to specialized hospitals.</li>
+      </ul>
+    </div>
+
+  </div>
+
+<!--   When to Use 标签内容 -->
+  <div id="whenToUse" class="tab-content">
+    <h3>When to Use the RPDScore-SR</h3>
+    <p>RPDScore-SR is an <strong>interpretable remote scoring system</strong> for Parkinson's Disease based on Symbolic Regression, designed for:</p>
+    <ul>
+      <li><strong>Remote monitoring</strong> — when in-person visits are impractical; quantitative assessment via smartphone-based voice and tapping tasks</li>
+      <li><strong>Early screening</strong> — rapid preliminary evaluation of motor symptoms using only two easy-to-collect behavioral modalities</li>
+      <li><strong>Resource-limited settings</strong> — where specialized movement disorder expertise or equipment is unavailable</li>
+      <li><strong>Interpretability-critical research</strong> — studies requiring transparent decision rules rather than black-box predictions, with compact formulas clinicians can validate</li>
+      <li><strong>Longitudinal tracking</strong> — serial monitoring of disease progression via repeatable remote assessments</li>
+    </ul>
+  </div>
+
+  <!-- Pearls/Pitfalls 标签内容 -->
+  <div id="pearls" class="tab-content">
+    <h3>Pearls & Pitfalls</h3>
+    <h4 class="pearls-title">Pearls</h4>
+    <ul>
+      <li><strong>Quick</strong> — completes in 1–2 minutes, suitable for rapid screening and frequent monitoring</li>
+      <li><strong>Lightweight</strong> — requires only a smartphone and a PC to collect voice and tapping data; no specialized equipment needed</li>
+      <li><strong>Interpretable</strong> — SR-derived formulas provide transparent, inspectable mathematical expressions for clinical decision-making</li>
+      <li><strong>Remote-enabled</strong> — enables quantitative PD severity assessment without in-person clinical visits</li>
+    </ul>
+    <h4 class="pitfalls-title">Pitfalls</h4>
+    <ul>
+        <li><strong>Measurable errors</strong> — both regression fitting and severity grading exhibit approximation errors</li>
+        <li><strong>Preliminary assessment only</strong> — designed for rapid screening, not as a replacement for comprehensive clinical evaluation</li>
+        <li><strong>Limited task coverage</strong> — based on only two simple tasks (voice and tapping), may miss complex motor phenomena</li>
+    </ul>
+  </div>
+
+  <!-- Why Use 标签内容 -->
+  <div id="whyUse" class="tab-content">
+    <h3>Why Use the RPDScore-SR</h3>
+      <p><strong>RPDScore-SR</strong> offers an interpretable, lightweight solution for quantitative Parkinson's disease assessment when traditional clinical evaluation is impractical.</p>
+    <p>It enables rapid preliminary screening in 1–2 minutes via smartphone-based tasks, with transparent mathematical formulas that clinicians can inspect and validate.</p>
+    <p>The system supports longitudinal tracking for digital biomarker discovery and establishes a reproducible framework for extending SR-based scoring to other chronic diseases.</p>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

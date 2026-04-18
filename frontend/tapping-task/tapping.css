@@ -1,0 +1,71 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  background-color: #f0f0f0;
+  user-select: none;
+  font-family: sans-serif;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.experiment-image {
+  max-width: 90%;
+  margin: 20px 0;
+}
+
+#startBtn {
+  padding: 15px 30px;
+  font-size: 18px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background-color: #2196F3;
+  color: white;
+}
+
+.timer {
+  margin: 20px 0;
+  font-size: 20px;
+  text-align: center;
+}
+
+.bottom-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  position: fixed;
+  bottom: 30px;
+  width: 100%;
+}
+
+.circle-btn {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;        /* 正圆 */
+  font-size: 20px;           /* iOS 默认字体大小 */
+  font-weight: 400;          /* Regular，匹配 iOS 风格 */
+  border: 2px solid #007AFF; /* iOS 系统蓝边框 */
+  background-color: #FFFFFF; /* 白色背景 */
+  color: #007AFF;            /* iOS 系统蓝文字 */
+  cursor: pointer;
+
+  /* 可选：点击效果 */
+  transition: all 0.2s;
+}
+
+/* 点击时的反馈，类似 iOS 的按下效果 */
+.circle-btn:active {
+  background-color: #007AFF;
+  color: #FFFFFF;
+}
